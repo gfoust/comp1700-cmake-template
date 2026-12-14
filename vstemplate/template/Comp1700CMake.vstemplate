@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
+  <TemplateData>
+    <Name>Comp 1700 CMake Project</Name>
+    <Description>A single-file C++ console app built with CMake. Runs from the project directory.</Description>
+    <TemplateID>Comp1700.CMakeProject</TemplateID>
+    <ProjectType>VC</ProjectType>
+    <LanguageTag>cpp</LanguageTag>
+    <PlatformTag>windows</PlatformTag>
+    <ProjectTypeTag>console</ProjectTypeTag>
+    <CreateNewFolder>true</CreateNewFolder>
+    <DefaultName>CMakeProject</DefaultName>
+    <ProvideDefaultName>true</ProvideDefaultName>
+  </TemplateData>
+  <TemplateContent>
+    <!-- Same as VS's built-in CMake template: VS creates no project; the wizard writes the files. -->
+    <Project File="CustomWizard" IgnoreProjectParameter="VCWizard" />
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Comp1700Wizard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=@PUBLICKEYTOKEN@</Assembly>
+    <FullClassName>Comp1700.CMakeProjectWizard</FullClassName>
+  </WizardExtension>
+  <WizardData>
+    <!-- Files the wizard copies. Target defaults to Source; Replace substitutes $safeprojectname$ etc.
+         Layout="flat" or "nested" limits a file to one layout ("Place solution and project in the
+         same directory" checked or unchecked); files without it are used in both. -->
+    <File Source="CMakePresets.json" />
+    <!-- Empty marker; its presence appears to stop VS from opening the CMake overview page. -->
+    <File Source="CMake Overview" Target=".vs\CMake Overview" />
+
+    <File Layout="flat" Source="CMakeLists.txt" Replace="true" />
+    <File Layout="flat" Source="main.cpp" Target="$safeprojectname$.cpp" Replace="true" OpenInEditor="true" />
+    <File Layout="flat" Source="launch.vs.json" Target=".vs\launch.vs.json" Replace="true" />
+
+    <File Layout="nested" Source="nested\CMakeLists.txt" Target="CMakeLists.txt" Replace="true" />
+    <File Layout="nested" Source="nested\ProjectCMakeLists.txt" Target="$safeprojectname$\CMakeLists.txt" Replace="true" />
+    <File Layout="nested" Source="main.cpp" Target="$safeprojectname$\$safeprojectname$.cpp" Replace="true" OpenInEditor="true" />
+    <File Layout="nested" Source="nested\launch.vs.json" Target=".vs\launch.vs.json" Replace="true" />
+  </WizardData>
+</VSTemplate>

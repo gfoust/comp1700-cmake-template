@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Comp1700.CMakeProjectTemplate" Version="1.0.1" Language="en-US" Publisher="Comp 1700" />
+    <DisplayName>Comp 1700 CMake Project</DisplayName>
+    <Description xml:space="preserve">Project template for a single-file C++ CMake console app that runs from the project folder.</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[18.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.Assembly" Path="Comp1700Wizard.dll" AssemblyName="Comp1700Wizard, Version=1.0.0.0, Culture=neutral, PublicKeyToken=@PUBLICKEYTOKEN@" />
+    <Asset Type="Microsoft.VisualStudio.ProjectTemplate" Path="ProjectTemplates" />
+  </Assets>
+</PackageManifest>

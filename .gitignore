@@ -1,0 +1,13 @@
+# Visual Studio: ignore caches, but keep files that are part of the examples or the workspace setup
+**/.vs/*
+!**/.vs/launch.vs.json
+!**/.vs/CMake Overview
+!/.vs/CMakeWorkspaceSettings.json
+*.user
+
+# Build output (build.ps1 writes the VSIX here)
+vstemplate/out/
+
+# CMake builds of the example projects
+out/
+build/
